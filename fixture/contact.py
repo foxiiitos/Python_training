@@ -28,3 +28,13 @@ class ContactHelper:
         # submit contact creation
         wd.find_element(By.XPATH, "//div[@id='content']/form/input[19]").click()
         self.app.navigation.return_to_home_page()
+
+
+    def delete_first_contact(self):
+        wd = self.app.wd
+        self.app.navigation.open_home_page()
+        # select first contact
+        wd.find_element(By.NAME, "selected[]").click()
+        # submit deletion
+        wd.find_element(By.NAME, "delete").click()
+        self.app.navigation.return_to_home_page()
