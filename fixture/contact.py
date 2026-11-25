@@ -1,8 +1,26 @@
 from selenium.webdriver.common.by import By
+from urllib3 import fields
+
 
 class ContactHelper:
     def __init__(self, app):
         self.app = app
+
+    def fill_contact_form(self, contact):
+        wd = self.app.wd
+
+        contact_fields = {
+            "firstname": contact.firstname,
+            "middlename": contact.middlename,
+            "lastname": contact.lastname,
+            "address":contact.address,
+            "mobile": contact.mobile, }
+
+        for name, value in contact_fields.items():
+            field = wd.find_element(By.NAME, name)
+            field.click()
+            field.clear()
+            field.send_keys(value)
 
 
     def create(self, contact):
@@ -10,21 +28,7 @@ class ContactHelper:
         # init new contact creation
         wd.find_element(By.LINK_TEXT, "add new").click()
         # fill contact form
-        wd.find_element(By.NAME, "firstname").click()
-        wd.find_element(By.NAME, "firstname").clear()
-        wd.find_element(By.NAME, "firstname").send_keys(contact.firstname)
-        wd.find_element(By.NAME, "middlename").click()
-        wd.find_element(By.NAME, "middlename").clear()
-        wd.find_element(By.NAME, "middlename").send_keys(contact.middlename)
-        wd.find_element(By.NAME, "lastname").click()
-        wd.find_element(By.NAME, "lastname").clear()
-        wd.find_element(By.NAME, "lastname").send_keys(contact.lastname)
-        wd.find_element(By.NAME, "address").click()
-        wd.find_element(By.NAME, "address").clear()
-        wd.find_element(By.NAME, "address").send_keys(contact.address)
-        wd.find_element(By.NAME, "mobile").click()
-        wd.find_element(By.NAME, "mobile").clear()
-        wd.find_element(By.NAME, "mobile").send_keys(contact.mobile)
+        self.fill_contact_form(contact)
         # submit contact creation
         wd.find_element(By.XPATH, "//div[@id='content']/form/input[19]").click()
         self.app.navigation.return_to_home_page()
@@ -42,20 +46,6 @@ class ContactHelper:
     def edit(self, contact):
         wd = self.app.wd
         wd.find_element(By.XPATH, "//img[@alt='Edit']").click()
-        wd.find_element(By.NAME, "firstname").click()
-        wd.find_element(By.NAME, "firstname").clear()
-        wd.find_element(By.NAME, "firstname").send_keys(contact.firstname)
-        wd.find_element(By.NAME, "middlename").click()
-        wd.find_element(By.NAME, "middlename").clear()
-        wd.find_element(By.NAME, "middlename").send_keys(contact.middlename)
-        wd.find_element(By.NAME, "lastname").click()
-        wd.find_element(By.NAME, "lastname").clear()
-        wd.find_element(By.NAME, "lastname").send_keys(contact.lastname)
-        wd.find_element(By.NAME, "address").click()
-        wd.find_element(By.NAME, "address").clear()
-        wd.find_element(By.NAME, "address").send_keys(contact.address)
-        wd.find_element(By.NAME, "mobile").click()
-        wd.find_element(By.NAME, "mobile").clear()
-        wd.find_element(By.NAME, "mobile").send_keys(contact.mobile)
+        self.fill_contact_form(contact)
         wd.find_element(By.NAME, "update").click()
         self.app.navigation.return_to_home_page()

@@ -12,21 +12,29 @@ class GroupHelper:
         wd.get("http://localhost/addressbook/group.php")
 
 
+    def fill_group_form(self, group):
+        wd = self.app.wd
+
+        group_fields = {
+            "group_name": group.name,
+            "group_header": group.header,
+            "group_footer": group.footer,
+        }
+
+        for name, value in group_fields.items():
+            field = wd.find_element(By.NAME, name)
+            field.click()
+            field.clear()
+            field.send_keys(value)
+
+
     def create(self, group):
         wd = self.app.wd
         self.open_groups_page()
         # init group creation
         wd.find_element(By.NAME, "new").click()
         # fill group form
-        wd.find_element(By.NAME, "group_name").click()
-        wd.find_element(By.NAME, "group_name").clear()
-        wd.find_element(By.NAME, "group_name").send_keys(group.name)
-        wd.find_element(By.NAME, "group_header").click()
-        wd.find_element(By.NAME, "group_header").clear()
-        wd.find_element(By.NAME, "group_header").send_keys(group.header)
-        wd.find_element(By.NAME, "group_footer").click()
-        wd.find_element(By.NAME, "group_footer").clear()
-        wd.find_element(By.NAME, "group_footer").send_keys(group.footer)
+        self.fill_group_form(group)
         # submit group creation
         wd.find_element(By.NAME, "submit").click()
         self.return_to_groups_page()
@@ -51,15 +59,7 @@ class GroupHelper:
         self.open_groups_page()
         wd.find_element(By.NAME, "selected[]").click()
         wd.find_element(By.NAME, "edit").click()
-        wd.find_element(By.NAME, "group_name").click()
-        wd.find_element(By.NAME, "group_name").clear()
-        wd.find_element(By.NAME, "group_name").send_keys(group.name)
-        wd.find_element(By.NAME, "group_header").click()
-        wd.find_element(By.NAME, "group_header").clear()
-        wd.find_element(By.NAME, "group_header").send_keys(group.header)
-        wd.find_element(By.NAME, "group_footer").click()
-        wd.find_element(By.NAME, "group_footer").clear()
-        wd.find_element(By.NAME, "group_footer").send_keys(group.footer)
+        self.fill_group_form(group)
         wd.find_element(By.NAME, "update").click()
         self.return_to_groups_page()
 
