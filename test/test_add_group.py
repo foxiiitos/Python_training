@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from fixture.application import Application
+
 from model.group import Group
 
 def test_add_group(app):
