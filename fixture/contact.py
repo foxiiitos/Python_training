@@ -50,3 +50,7 @@ class ContactHelper:
     def select_first_contact(self):
         wd = self.app.wd
         wd.find_element(By.XPATH, "//img[@alt='Edit']").click()
+
+    def count(self):
+        wd = self.app.wd
+        return len(wd.find_elements(By.NAME, "selected[]"))
