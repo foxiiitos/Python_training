@@ -56,13 +56,8 @@ class GroupHelper:
 
     def modify_first_group(self, new_group_data):
         wd = self.app.wd
-        self.open_groups_page()
-        self.select_first_group()
-        # open modification form
-        wd.find_element(By.NAME, "edit").click()
-        # fill group form
+        self.open_edit_form()
         self.fill_group_form(new_group_data)
-        # submit modification
         wd.find_element(By.NAME, "update").click()
         self.return_to_groups_page()
 
@@ -71,4 +66,17 @@ class GroupHelper:
         self.open_groups_page()
         return len(wd.find_elements(By.NAME, "selected[]"))
 
+    def get_field_value(self, field_name):
+        wd = self.app.wd
+        self.open_groups_page()
+        self.open_edit_form()
+        value = wd.find_element(By.NAME, field_name).get_attribute("value")
+        wd.find_element(By.NAME, "update").click()
+        self.return_to_groups_page()
+        return value
 
+    def open_edit_form(self):
+        wd = self.app.wd
+        self.open_groups_page()
+        self.select_first_group()
+        wd.find_element(By.NAME, "edit").click()

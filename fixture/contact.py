@@ -54,3 +54,13 @@ class ContactHelper:
     def count(self):
         wd = self.app.wd
         return len(wd.find_elements(By.NAME, "selected[]"))
+
+    def get_field_value(self, field_name):
+        wd = self.app.wd
+        self.select_first_contact()
+        value = wd.find_element(By.NAME, field_name).get_attribute("value")
+        wd.find_element(By.NAME, "update").click()
+        self.app.navigation.return_to_home_page()
+        return value
+
+
