@@ -1,4 +1,5 @@
-
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 from selenium.webdriver.common.by import By
 
@@ -8,8 +9,8 @@ class GroupHelper:
 
     def open_groups_page(self):
         wd = self.app.wd
-        wd.find_element(By.LINK_TEXT, "groups").click()
-        wd.get("http://localhost/addressbook/group.php")
+        if not (wd.current_url.endswith("/group.php") and len(wd.find_elements(By.NAME, "new")) > 0):
+            wd.find_element(By.LINK_TEXT, "groups").click()
 
     def change_field_value(self, field_name, text):
         wd = self.app.wd
@@ -28,9 +29,7 @@ class GroupHelper:
 
     def create(self, group):
         wd = self.app.wd
-        self.open_groups_page()
-        # init group creation
-        wd.find_element(By.NAME, "new").click()
+        self.open_group_creation_form()
         # fill group form
         self.fill_group_form(group)
         # submit group creation
@@ -51,7 +50,11 @@ class GroupHelper:
 
     def return_to_groups_page(self):
         wd = self.app.wd
-        wd.find_element(By.LINK_TEXT, "group page").click()
+        if not (
+                wd.current_url.endswith("/group.php")
+                and len(wd.find_elements(By.NAME, "new")) > 0
+        ):
+            wd.get("http://localhost/addressbook/group.php")
 
 
     def modify_first_group(self, new_group_data):
@@ -68,9 +71,11 @@ class GroupHelper:
 
     def get_field_value(self, field_name):
         wd = self.app.wd
-        self.open_groups_page()
         self.open_edit_form()
-        value = wd.find_element(By.NAME, field_name).get_attribute("value")
+        field = WebDriverWait(wd, 10).until(
+            EC.presence_of_element_located((By.NAME, field_name))
+        )
+        value = field.get_attribute("value")
         wd.find_element(By.NAME, "update").click()
         self.return_to_groups_page()
         return value
@@ -80,3 +85,15 @@ class GroupHelper:
         self.open_groups_page()
         self.select_first_group()
         wd.find_element(By.NAME, "edit").click()
+        WebDriverWait(wd, 10).until(
+            EC.presence_of_element_located((By.NAME, "group_name"))
+        )
+
+    def open_group_creation_form(self):
+        wd = self.app.wd
+        if not (
+                len(wd.find_elements(By.NAME, "group_name")) > 0
+                and len(wd.find_elements(By.NAME, "submit")) > 0
+        ):
+            self.open_groups_page()
+            wd.find_element(By.NAME, "new").click()

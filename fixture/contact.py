@@ -1,3 +1,5 @@
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 
 
@@ -49,9 +51,21 @@ class ContactHelper:
 
     def select_first_contact(self):
         wd = self.app.wd
-        wd.find_element(By.XPATH, "//img[@alt='Edit']").click()
+        self.app.navigation.open_home_page()
+        wait = WebDriverWait(wd, 10)
+
+        edit = wait.until(
+            EC.element_to_be_clickable((By.XPATH, "//img[@alt='Edit']"))
+        )
+        edit.click()
+
+        wait.until(
+            EC.visibility_of_element_located((By.NAME, "firstname"))
+        )
 
     def count(self):
+        wd = self.app.wd
+        self.app.navigation.open_home_page()
         wd = self.app.wd
         return len(wd.find_elements(By.NAME, "selected[]"))
 
