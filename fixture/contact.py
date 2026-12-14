@@ -1,7 +1,7 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
-
+from model.contact import Contact
 
 class ContactHelper:
     def __init__(self, app):
@@ -76,5 +76,17 @@ class ContactHelper:
         wd.find_element(By.NAME, "update").click()
         self.app.navigation.return_to_home_page()
         return value
+
+    def get_contact_list(self):
+        wd = self.app.wd
+        self.app.navigation.open_home_page()
+        contacts = []
+        for element in wd.find_elements(By.NAME, "entry"):
+            cells = element.find_elements(By.TAG_NAME, "td")
+            lastname = cells[1].text
+            firstname = cells[2].text
+            id = element.find_element(By.NAME, "selected[]").get_attribute("value")
+            contacts.append(Contact(firstname=firstname, lastname=lastname, id=id))
+        return contacts
 
 
