@@ -36,29 +36,40 @@ class ContactHelper:
 
 
     def delete_first_contact(self):
+        self.delete_contact_by_index(0)
+
+    def delete_contact_by_index(self, index):
         wd = self.app.wd
         # select first contact
-        wd.find_element(By.NAME, "selected[]").click()
+        wd.find_elements(By.NAME, "selected[]")[index].click()
         # submit deletion
         wd.find_element(By.NAME, "delete").click()
         self.app.navigation.return_to_home_page()
         self.contact_cache = None
 
     def modify_first_contact(self, new_contact_data):
+        self.modify_contact_by_index(0, new_contact_data)
+
+    def modify_contact_by_index(self, index, new_contact_data):
         wd = self.app.wd
-        self.select_first_contact()
+        self.select_contact_by_index(index)
         self.fill_contact_form(new_contact_data)
         wd.find_element(By.NAME, "update").click()
         self.app.navigation.return_to_home_page()
         self.contact_cache = None
 
     def select_first_contact(self):
+        self.select_contact_by_index(0)
+
+    def select_contact_by_index(self, index):
         wd = self.app.wd
         self.app.navigation.open_home_page()
         wait = WebDriverWait(wd, 10)
 
         edit = wait.until(
-            EC.element_to_be_clickable((By.XPATH, "//img[@alt='Edit']"))
+            EC.element_to_be_clickable(
+                (By.XPATH, f"(//*[@name='entry'])[{index + 1}]//img[@alt='Edit']")
+            )
         )
         edit.click()
 
@@ -69,7 +80,6 @@ class ContactHelper:
     def count(self):
         wd = self.app.wd
         self.app.navigation.open_home_page()
-        wd = self.app.wd
         return len(wd.find_elements(By.NAME, "selected[]"))
 
     def get_field_value(self, field_name):
