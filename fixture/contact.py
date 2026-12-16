@@ -21,7 +21,12 @@ class ContactHelper:
         self.change_field_value("middlename", contact.middlename)
         self.change_field_value("lastname", contact.lastname)
         self.change_field_value("address", contact.address)
-        self.change_field_value("mobile" ,contact.mobilephone)
+        self.change_field_value("home", contact.homephone)
+        self.change_field_value("mobile", contact.mobilephone)
+        self.change_field_value("work", contact.workphone)
+        self.change_field_value("email", contact.email)
+        self.change_field_value("email2", contact.email2)
+        self.change_field_value("email3", contact.email3)
 
 
     def create(self, contact):
@@ -103,10 +108,17 @@ class ContactHelper:
                 cells = element.find_elements(By.TAG_NAME, "td")
                 lastname = cells[1].text
                 firstname = cells[2].text
-                id = cells[0].find_element(By.TAG_NAME, "input").get_attribute("value")
+                address = cells[3].text
+                all_emails = cells[4].text
                 all_phones = cells[5].text
-                self.contact_cache.append(Contact(firstname=firstname, lastname=lastname, id=id,
-                                                  all_phones_from_home_page=all_phones))
+                id = cells[0].find_element(By.TAG_NAME, "input").get_attribute("value")
+                self.contact_cache.append(Contact(
+                    firstname=firstname,
+                    lastname=lastname,
+                    id=id,
+                    address=address,
+                    all_emails_from_home_page=all_emails,
+                    all_phones_from_home_page=all_phones))
         return list(self.contact_cache)
 
 
@@ -132,11 +144,16 @@ class ContactHelper:
         firstname = wd.find_element(By.NAME, "firstname").get_attribute("value")
         lastname = wd.find_element(By.NAME, "lastname").get_attribute("value")
         id = wd.find_element(By.NAME, "id").get_attribute("value")
+        address = wd.find_element(By.NAME, "address").get_attribute("value")
         homephone = wd.find_element(By.NAME, "home").get_attribute("value")
         workphone = wd.find_element(By.NAME, "work").get_attribute("value")
         mobilephone= wd.find_element(By.NAME, "mobile").get_attribute("value")
-        return Contact(firstname=firstname, lastname=lastname, id=id,
-                       homephone=homephone, workphone=workphone, mobilephone=mobilephone)
+        email = wd.find_element(By.NAME, "email").get_attribute("value")
+        email2 = wd.find_element(By.NAME, "email2").get_attribute("value")
+        email3 = wd.find_element(By.NAME, "email3").get_attribute("value")
+        return Contact(firstname=firstname, lastname=lastname, id=id, address=address,
+                       homephone=homephone, workphone=workphone, mobilephone=mobilephone,
+                       email=email, email2=email2, email3=email3)
 
 
     def get_contact_from_view_page(self, index):
