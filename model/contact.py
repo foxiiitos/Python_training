@@ -2,12 +2,15 @@ from sys import maxsize
 
 class Contact:
 
-    def __init__(self, firstname=None, middlename=None, lastname=None, address=None, mobile=None, id=None):
+    def __init__(self, firstname=None, middlename=None, lastname=None, homephone=None, workphone=None, secondaryphone=None, address=None, mobilephone=None, id=None):
         self.firstname = firstname
         self.middlename = middlename
         self.lastname = lastname
         self.address = address
-        self.mobile = mobile
+        self.homephone = homephone
+        self.workphone = workphone
+        self.secondaryphone = secondaryphone
+        self.mobilephone = mobilephone
         self.id = id
 
 
