@@ -1,6 +1,6 @@
-
-from webdriver.common.by import By
-
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 class SessionHelper:
 
@@ -16,6 +16,9 @@ class SessionHelper:
         wd.find_element(By.NAME, "pass").clear()
         wd.find_element(By.NAME, "pass").send_keys(password)
         wd.find_element(By.ID, "LoginForm").submit()
+        WebDriverWait(wd, 10).until(
+            EC.visibility_of_element_located((By.LINK_TEXT, "Logout"))
+        )
 
 
     def is_logged_in(self):
@@ -23,7 +26,6 @@ class SessionHelper:
         return len(wd.find_elements(By.LINK_TEXT, "Logout")) > 0
 
     def is_logged_in_as(self, username):
-        wd = self.app.wd
         return self.get_logged_user() == username
 
     def get_logged_user(self):
@@ -32,7 +34,6 @@ class SessionHelper:
 
 
     def ensure_login(self, username, password):
-        wd = self.app.wd
         if self.is_logged_in():
             if self.is_logged_in_as(username):
                 return
@@ -42,7 +43,6 @@ class SessionHelper:
 
 
     def ensure_logout(self):
-        wd = self.app.wd
         if self.is_logged_in():
             self.logout()
 
@@ -50,3 +50,6 @@ class SessionHelper:
     def logout(self):
         wd = self.app.wd
         wd.find_element(By.LINK_TEXT, "Logout").click()
+        WebDriverWait(wd, 10).until(
+            EC.visibility_of_element_located((By.NAME, "user"))
+        )

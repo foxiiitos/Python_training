@@ -160,8 +160,17 @@ class ContactHelper:
         wd = self.app.wd
         self.open_contact_view_by_index(index)
         text = wd.find_element(By.ID, "content").text
-        homephone = re.search("H: (.*)", text).group(1)
-        workphone = re.search("W: (.*)", text).group(1)
-        mobilephone = re.search("M: (.*)", text).group(1)
+        homephone = self.get_phone(text, "H")
+        workphone = self.get_phone(text, "W")
+        mobilephone = self.get_phone(text, "M")
         return Contact(homephone=homephone, workphone=workphone, mobilephone=mobilephone)
+
+    def get_phone(self, text, prefix):
+        phone = re.search(r"^[ \t]*" + prefix + r":[ \t]*(.*)$",
+                          text, re.MULTILINE)
+        if phone is None:
+            return ""
+        else:
+            return phone.group(1).strip()
+
 
