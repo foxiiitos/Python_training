@@ -1,13 +1,30 @@
-from data.add_group import constant
-from model.contact import Contact
+import getopt
+import os.path
 import random
 import string
+import sys
+import jsonpickle
+from model.contact import Contact
 
-constant = [
-    Contact(firstname="name1", middlename="mdlname1", lastname="lstname1", address="address1",
-            homephone="12345", mobilephone="67890", workphone="09876",
-            email="email@email.com", email2="email2@email.com", email3="email3@email.com")
-]
+
+try:
+    opts, args = getopt.getopt(sys.argv[1:], "n:f:", ["number=", "file="])
+except getopt.GetoptError as err:
+    print(err)
+    sys.exit(2)
+
+
+n = 5
+f = "data/contacts.json"
+
+
+for o, a in opts:
+    if o in ("-n", "--number"):
+        if not a.isdecimal():
+            sys.exit("Укажи целое число контактов от 0 и больше")
+        n = int(a)
+    elif o in ("-f", "--file"):
+        f = a
 
 
 def random_string(prefix, maxlen):
@@ -15,13 +32,16 @@ def random_string(prefix, maxlen):
     length = random.randint(1, maxlen)
     return prefix + "".join(random.choice(symbols) for i in range(length))
 
+
 def random_phone():
     return "".join(random.choice(string.digits) for i in range(10))
+
 
 testdata = [
     Contact(firstname="", middlename="", lastname="", address="",
             homephone="", mobilephone="", workphone="",
-            email="", email2="", email3="")] +[
+            email="", email2="", email3="")
+] + [
     Contact(
         firstname=random_string("First", 10),
         middlename=random_string("Middle", 10),
@@ -34,4 +54,11 @@ testdata = [
         email2=random_string("home", 10) + "@example.com",
         email3=random_string("work", 10) + "@example.com"
     )
-    for i in range(5)]
+    for i in range(n)
+]
+
+file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", f)
+
+with open(file, "w", encoding="utf-8") as out:
+    jsonpickle.set_encoder_options("json", indent=2)
+    out.write(jsonpickle.encode(testdata, keys=True))
