@@ -19,4 +19,4 @@ class NavigationHelper:
                 wd.current_url.endswith("/index.php")
                 and len(wd.find_elements(By.LINK_TEXT, "add new")) > 0
         ):
-            wd.get(self.app.base_url)
+            wd.get(self.app.base_url+ "index.php")

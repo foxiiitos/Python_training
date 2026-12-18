@@ -19,7 +19,7 @@ class Application:
         self.group = GroupHelper(self)
         self.contact = ContactHelper(self)
         self.navigation = NavigationHelper(self)
-        self.base_url = base_url
+        self.base_url = base_url.rstrip("/") + "/"
 
     def is_valid(self):
         try:
